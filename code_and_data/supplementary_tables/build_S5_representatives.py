@@ -41,7 +41,9 @@ def main():
             "Class": na("class"), "Order": na("order"),
             "Topology score": r["score"],
             **{f"In tree set: {v}": "yes" if a in members[k] else "" for k, v in SETS.items()},
-            "In tree set: With literature sequences": "yes", "Literature study": "",
+            # the set with literature sequences is the core set plus the 18 literature sequences
+            "In tree set: With literature sequences": "yes" if a in members["no_ste2ste3classCV2"] else "",
+            "Literature study": "",
         })
     study = {r["id"]: r["study"].replace("_", " ") for r in csv.DictReader(
         open(stage("05_literature_comparison", "deeper_origin_7TM_gate.tsv"), encoding="utf-8"),

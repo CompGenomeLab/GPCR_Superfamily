@@ -79,7 +79,7 @@ def main():
         row = {"Alignment column": c + 1,
                "GPCRdb (Class A)": lab("classA"), "GPCRdb (Class B)": lab("classB1"),
                "GPCRdb (Class C)": lab("classC"), "GPCRdb (Class F)": lab("classF"), "GPCRdb (Taste-2)": lab("classT"),
-               "Set": "top (>= 12 families, Fig. 3)" if c in top else "named in text: " + ", ".join(extra[c]),
+               "Set": "top (>= 12 families, Fig. 4)" if c in top else "named in text: " + ", ".join(extra[c]),
                "Families conserved (of 18)": n_cons(c)}
         for f in ORDER:
             p = fams[f][c]

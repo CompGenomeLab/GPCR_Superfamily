@@ -13,6 +13,7 @@
 
     python build_S5_S6_tree_support.py
 """
+import re
 import shutil
 from pathlib import Path
 
@@ -32,6 +33,19 @@ FILES = {"Table_S6a_tree_runs.tsv": "S_tree_runs.tsv",
          "Table_S6g_family_splits_sCF_ep0.123.tsv": "S_family_splits_sCF_ginsi_ep0.123.tsv",
          "Table_S6h_family_splits_sCF_ginsi.tsv": "S_family_splits_sCF_ginsi.tsv",
          "Table_S7_sequence_tindex.tsv": "S_sequence_tindex.tsv"}
+# family names as in the manuscript; names claimed by a study, "(lit.)", are kept
+FAMILY = {"GPR157": "GP157", "GPR143": "GP143", "TMEM116": "TM116", "Methuselah": "Mth"}
+FAMILY_RE = re.compile(r"\b(" + "|".join(FAMILY) + r")\b(?! \(lit\.\))")
+FAMILY_COLUMN = {"Table_S6e_placements.tsv": "Sequence or test", "Table_S7_sequence_tindex.tsv": "Family"}
 for out, src in FILES.items():
     shutil.copyfile(SRC / src, HERE / out)
     print("copied", src, "->", out)
+    if out in FAMILY_COLUMN:
+        lines = (HERE / out).read_bytes().decode("utf-8").split("\n")
+        col = lines[0].rstrip("\r").split("\t").index(FAMILY_COLUMN[out])
+        for i in range(1, len(lines)):
+            cells = lines[i].split("\t")
+            if len(cells) > col:
+                cells[col] = FAMILY_RE.sub(lambda m: FAMILY[m.group(1)], cells[col])
+                lines[i] = "\t".join(cells)
+        (HERE / out).write_bytes("\n".join(lines).encode("utf-8"))

@@ -26,7 +26,7 @@ NAMES = {"classA": "Class A", "classB1": "Class B1", "classB2": "Class B2", "cla
          "classF": "Class F", "classT": "Taste-2", "FSLB": "FSL", "Vomeronasal1": "Vomeronasal 1",
          "Vomeronasal2": "Vomeronasal 2"}
 NAME_RE = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(NAMES) + r")(?![A-Za-z0-9_])")
-HEADER = [(re.compile(r"\btight\b"), "matched"), (re.compile(r"\bloose\b"), "loose match"),
+HEADER = [(re.compile(r"\btight\b"), "matched"), (re.compile(r"\bloose\b(?! match)"), "loose match"),
           (re.compile(r"\bpct\b"), "%")]
 
 TABLES = {
@@ -125,7 +125,7 @@ def header(h):
     for pat, rep in HEADER:
         h = pat.sub(rep, h)
     h = h.replace("_", " ")
-    return h[:1].upper() + h[1:]
+    return h if h.startswith("cAMP") else h[:1].upper() + h[1:]
 
 
 def main():
